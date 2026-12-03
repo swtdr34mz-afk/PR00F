@@ -26,20 +26,48 @@ jobs:
         env:
           VERSION_CODE: ${{ github.run_number }}
       - name: APK benennen
-        run: |
-          V=$(cat VERSION)
-          echo "V=$V" >> $GITHUB_ENV
-          cp app/build/outputs/apk/release/app-release.apk "PR00F-$V.apk"
+        run: cp app/build/outputs/apk/release/app-release.apk "PR00F-Android-$(cat VERSION).apk"
       - uses: actions/upload-artifact@v4
         with:
-          name: PR00F-${{ env.V }}
-          path: PR00F-*.apk
+          name: android
+          path: PR00F-Android-*.apk
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: PC-Version bauen
+        shell: bash
+        run: |
+          V=$(cat VERSION | tr -d '\r\n ')
+          dotnet publish desktop/PR00F.csproj -c Release -r win-x64 --self-contained true \
+            -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true \
+            -p:EnableCompressionInSingleFile=true -p:AppVersion=$V -o out
+          cp out/PR00F.exe "PR00F-PC-$V.exe"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: PR00F-PC-*.exe
+
+  release:
+    needs: [android, windows]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
       - name: Release (wenn Version neu)
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          V=$(cat VERSION)
           if ! gh release view "v$V" >/dev/null 2>&1; then
             NOTES=$(awk '/^## /{n++} n==1' CHANGES.md | tail -n +2)
-            gh release create "v$V" "PR00F-$V.apk" --title "PR00F $V" --notes "${NOTES:-PR00F $V}"
+            gh release create "v$V" dist/* --title "PR00F $V" --notes "${NOTES:-PR00F $V}"
           fi

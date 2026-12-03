@@ -11,3 +11,11 @@ Optional prüft ChatGPT per Beweisfoto, ob eine Aufgabe wirklich erledigt ist. F
 4. Aufgaben eintragen, optional OpenAI-API-Schlüssel und Lernquiz, „Speichern & jetzt sperren“.
 
 Hinweis: Wer die PIN kennt, kann die Sperre jederzeit aufheben. Telefon/Notruf bleiben immer erreichbar.
+
+## PC-Version (Windows)
+1. `PR00F-PC-x.y.z.exe` aus den Releases laden und starten. Wenn Windows warnt: „Weitere Informationen“ → „Trotzdem ausführen“.
+2. Beim ersten Start fragt die Windows-Firewall nach – „Private Netzwerke“ erlauben, sonst erreicht das Handy den PC nicht.
+3. PIN, Aufgaben und optional OpenAI-Schlüssel eintragen. Modus wählen: ganzer PC oder nur bestimmte Programme (DAWN0, z. B. die DAW).
+4. Bei der Sperre den QR-Code mit dem Handy scannen und pro Aufgabe ein Foto machen. Handy und PC müssen im selben WLAN sein.
+
+PR00F läuft danach im Hintergrund (Schloss-Symbol neben der Uhr): Einstellungen, Jetzt sperren, Beenden – jeweils mit PIN.
