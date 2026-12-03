@@ -4,10 +4,10 @@ plugins {
 }
 
 android {
-    namespace = "audio.swtd.pfl1cht"
+    namespace = "audio.swtd.pr00f"
     compileSdk = 35
     defaultConfig {
-        applicationId = "audio.swtd.pfl1cht"
+        applicationId = "audio.swtd.pr00f"
         minSdk = 26
         targetSdk = 35
         versionCode = (System.getenv("VERSION_CODE") ?: "1").toInt()
@@ -16,9 +16,9 @@ android {
     // Fester Schlüssel, damit neue Versionen sich über alte installieren lassen
     signingConfigs {
         create("shared") {
-            storeFile = file("pfl1cht.keystore")
+            storeFile = file("pr00f.keystore")
             storePassword = "android"
-            keyAlias = "pfl1cht"
+            keyAlias = "pr00f"
             keyPassword = "android"
         }
     }

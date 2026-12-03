@@ -1,4 +1,4 @@
-package audio.swtd.pfl1cht
+package audio.swtd.pr00f
 
 import android.app.Activity
 import android.content.ClipData
@@ -38,8 +38,8 @@ class LockActivity : Activity() {
 
     private fun render() {
         val col = column()
-        col.add(label("PFL1CHT", 30f, CYAN, true), 0)
-        col.add(label("Erst die Pflicht, dann das Handy.", 16f, DIM), 4)
+        col.add(label("PR00F", 30f, CYAN, true), 0)
+        col.add(label("Show me first.", 16f, DIM), 4)
 
         if (p.tasks.isNotEmpty()) renderTasks(col)
         if (p.quizOn && p.allTasksDone()) renderQuiz(col)

@@ -1,10 +1,10 @@
-package audio.swtd.pfl1cht
+package audio.swtd.pr00f
 
 import android.content.Context
 import java.util.Calendar
 
 class Prefs(c: Context) {
-    private val sp = c.getSharedPreferences("pfl1cht", Context.MODE_PRIVATE)
+    private val sp = c.getSharedPreferences("pr00f", Context.MODE_PRIVATE)
     private fun ed() = sp.edit()
 
     var enabled: Boolean get() = sp.getBoolean("enabled", false); set(v) { ed().putBoolean("enabled", v).apply() }

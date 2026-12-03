@@ -1,4 +1,4 @@
-package audio.swtd.pfl1cht
+package audio.swtd.pr00f
 
 import android.content.ContentProvider
 import android.content.ContentValues
@@ -10,7 +10,7 @@ import java.io.File
 /** Gibt der Kamera-App eine Datei, in die sie das Beweisfoto schreibt. */
 class PhotoProvider : ContentProvider() {
     companion object {
-        val URI: Uri = Uri.parse("content://audio.swtd.pfl1cht.photo/proof.jpg")
+        val URI: Uri = Uri.parse("content://audio.swtd.pr00f.photo/proof.jpg")
         fun file(dir: File) = File(dir, "proof.jpg")
     }
     override fun onCreate() = true

@@ -6,7 +6,7 @@
         <intent><action android:name="android.intent.action.DIAL" /></intent>
     </queries>
     <application
-        android:label="PFL1CHT"
+        android:label="PR00F"
         android:icon="@drawable/ic_launcher"
         android:theme="@android:style/Theme.Material.NoActionBar">
         <activity android:name=".MainActivity" android:exported="true">
@@ -20,12 +20,12 @@
             android:exported="false"
             android:launchMode="singleTask"
             android:excludeFromRecents="true"
-            android:taskAffinity="audio.swtd.pfl1cht.lock"
+            android:taskAffinity="audio.swtd.pr00f.lock"
             android:screenOrientation="portrait" />
         <service
             android:name=".LockService"
             android:exported="true"
-            android:label="PFL1CHT Sperre"
+            android:label="PR00F Sperre"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
             <intent-filter>
                 <action android:name="android.accessibilityservice.AccessibilityService" />
@@ -34,7 +34,7 @@
         </service>
         <provider
             android:name=".PhotoProvider"
-            android:authorities="audio.swtd.pfl1cht.photo"
+            android:authorities="audio.swtd.pr00f.photo"
             android:exported="false"
             android:grantUriPermissions="true" />
     </application>

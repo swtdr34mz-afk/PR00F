@@ -1,4 +1,4 @@
-package audio.swtd.pfl1cht
+package audio.swtd.pr00f
 
 import android.app.Activity
 import android.content.ComponentName
@@ -48,8 +48,8 @@ class MainActivity : Activity() {
 
     private fun setupPin() {
         val col = column()
-        col.add(label("PFL1CHT", 30f, CYAN, true), 0)
-        col.add(label("Erst die Pflicht, dann das Handy. Leg zuerst eine PIN fest (mindestens 4 Ziffern). Mit ihr kommst du in die Einstellungen und kannst das Handy im Notfall freigeben.", 16f, DIM), 8)
+        col.add(label("PR00F", 30f, CYAN, true), 0)
+        col.add(label("Show me first. Leg zuerst eine PIN fest (mindestens 4 Ziffern). Mit ihr kommst du in die Einstellungen und kannst das Handy im Notfall freigeben.", 16f, DIM), 8)
         val a = col.add(input("PIN", "", number = true), 20)
         val b = col.add(input("PIN wiederholen", "", number = true), 8)
         col.add(btn("PIN speichern") {
@@ -65,7 +65,7 @@ class MainActivity : Activity() {
 
     private fun renderSettings() {
         val col = column()
-        col.add(label("PFL1CHT", 30f, CYAN, true), 0)
+        col.add(label("PR00F", 30f, CYAN, true), 0)
         col.add(label("Version ${packageManager.getPackageInfo(packageName, 0).versionName}", 13f, DIM), 2)
 
         // Dienst
@@ -73,7 +73,7 @@ class MainActivity : Activity() {
         if (serviceOn()) svc.add(label("✅ Sperr-Dienst läuft", 17f, GREEN, true), 0)
         else {
             svc.add(label("⚠️ Sperr-Dienst ist aus", 17f, RED, true), 0)
-            svc.add(label("Einmal einschalten: Bedienungshilfen → Installierte Apps → PFL1CHT Sperre → An.", 15f, DIM), 6)
+            svc.add(label("Einmal einschalten: Bedienungshilfen → Installierte Apps → PR00F Sperre → An.", 15f, DIM), 6)
             svc.add(btn("Bedienungshilfen öffnen") { openSystem(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }, 10)
             if (Build.VERSION.SDK_INT >= 33) {
                 svc.add(label("Schalter ausgegraut? Dann zuerst: App-Info → ⋮ (oben rechts) → „Eingeschränkte Einstellungen zulassen“.", 15f, DIM), 10)
